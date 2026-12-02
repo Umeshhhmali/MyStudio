@@ -1,0 +1,9 @@
+---
+interface Props { name: 'social' | 'web' | 'app' }
+const { name } = Astro.props;
+---
+<svg viewBox="0 0 24 24" aria-hidden="true">
+  {name === 'social' && <><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" /></>}
+  {name === 'web' && <><rect x="2" y="4" width="20" height="16" rx="3" /><path d="M2 9h20M9 14l-2 2 2 2M15 14l2 2-2 2" /></>}
+  {name === 'app' && <><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M10 18h4M9 7h6M9 11h4" /></>}
+</svg>

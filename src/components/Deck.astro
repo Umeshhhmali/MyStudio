@@ -1,0 +1,49 @@
+---
+// Contact band with moon and ridge. `form` renders the enquiry form; otherwise a call to action.
+import { site } from '../data/site';
+import { ridge, toPath } from '../lib/ridge';
+interface Props { form?: boolean; title?: string }
+const { form = false, title = 'Ready to reach the summit?' } = Astro.props;
+const ys = ridge(65, 95, 70, .6, 42, [[.7, 40, .08]]);
+const ys2 = ridge(65, 125, 40, .6, 9);
+---
+<section class="band" id="contact">
+  <div class:list={['wrap deck rv', { cta: !form }]}>
+    <div class="moon" aria-hidden="true"></div>
+    <div>
+      <p class="kicker">Let's talk</p>
+      <h2>{title}</h2>
+      <p class="lead" style="margin-top:20px">Tell us what you're building. We'll come back with ideas, a timeline and a clear quote.</p>
+      <div class="contact-line"><span>Email <b>{site.email}</b></span><span>Instagram <b>{site.instagram}</b></span></div>
+    </div>
+    {form ? (
+      <form id="form" novalidate>
+        <div class="pills" role="group" aria-label="I'm interested in">
+          <input type="checkbox" id="i1" value="Social media" /><label for="i1">Social media</label>
+          <input type="checkbox" id="i2" value="Website" /><label for="i2">Website</label>
+          <input type="checkbox" id="i3" value="App" /><label for="i3">App</label>
+        </div>
+        <div class="row">
+          <label>Name<input id="fname" required autocomplete="name" /></label>
+          <label>Email<input id="femail" type="email" required autocomplete="email" /></label>
+        </div>
+        <label>Budget<select id="fbudget"><option>Not sure yet</option><option>Under ₹1 lakh</option><option>₹1–5 lakh</option><option>₹5 lakh+</option></select></label>
+        <label>Project details<textarea id="fmsg" placeholder="A few lines about your brand and goals"></textarea></label>
+        <button class="btn solid mag" type="submit" style="justify-self:start">Send enquiry <span aria-hidden="true">→</span></button>
+        <p class="ok" id="ok" role="status"></p>
+      </form>
+    ) : (
+      <div class="ctabox">
+        <a class="btn solid mag" href="/contact">Start a project <span aria-hidden="true">→</span></a>
+        <a class="btn mag" href="/services">See all services</a>
+      </div>
+    )}
+    <div class="ridge" aria-hidden="true">
+      <svg viewBox="0 0 1240 160" preserveAspectRatio="none">
+        <path d={toPath(ys, 1240, 160)} fill="#373e57" opacity=".6" />
+        <path d={toPath(ys, 1240, 160, false)} fill="none" stroke="#b8a2c6" stroke-opacity=".35" />
+        <path d={toPath(ys2, 1240, 160)} fill="#0f1218" />
+      </svg>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Range from '../components/Range.astro';
+import Marquee from '../components/Marquee.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import Ascent from '../components/Ascent.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import ProductCards from '../components/ProductCards.astro';
+import FAQ from '../components/FAQ.astro';
+import Deck from '../components/Deck.astro';
+import { heroLayers } from '../lib/ridge';
+import { faqs, site } from '../data/site';
+---
+<Base>
+  <header class="hero" id="top">
+    <div class="milky" aria-hidden="true"></div>
+    <div class="htext" data-fade>
+      <p class="tag">{site.tagline}</p>
+      <h1 aria-label="Zenvo Studio"><span>Zenvo</span> <span style="animation-delay:.15s">Studio</span></h1>
+      <p class="lead">A digital studio for brands that want to rise above the noise. We run social media people stop for, and design and build websites and apps that feel ahead of their time.</p>
+      <div class="cta">
+        <a class="btn solid mag" href="/contact">Start the climb <span aria-hidden="true">→</span></a>
+        <a class="btn mag" href="/services">Explore services</a>
+      </div>
+    </div>
+    <div class="range" aria-hidden="true"><Range layers={heroLayers} id="hero" /></div>
+    <a class="scrollcue" href="#services" aria-label="Scroll to services"></a>
+  </header>
+
+  <Marquee />
+
+  <section class="band" id="services">
+    <div class="wrap">
+      <SectionHead kicker="What we do" title="Three peaks.<br>One studio." lead="Strategy, design and engineering under one roof, so your feed, your site and your app all speak the same language." />
+      <ServiceCards />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <SectionHead kicker="How we work" title="The ascent" lead="Every project follows the same clear route from base camp to summit, with weekly check-ins and a shared board along the way." />
+      <Ascent />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <SectionHead kicker="Selected work" title="Constellations"><a class="btn mag rv d2" href="/work">View all work <span aria-hidden="true">→</span></a></SectionHead>
+      <WorkGrid limit={4} />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <SectionHead kicker="Our products" title="Tools we built and run"><a class="btn mag rv d2" href="/products">About our products <span aria-hidden="true">→</span></a></SectionHead>
+      <ProductCards />
+    </div>
+  </section>
+
+  <FAQ items={faqs} />
+  <Deck />
+</Base>

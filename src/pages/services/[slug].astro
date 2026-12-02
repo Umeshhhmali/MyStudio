@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Ascent from '../../components/Ascent.astro';
+import FAQ from '../../components/FAQ.astro';
+import Deck from '../../components/Deck.astro';
+import Icon from '../../components/Icon.astro';
+import { services, type Service } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((s, i) => ({ params: { slug: s.slug }, props: { s, i } }));
+}
+interface Props { s: Service; i: number }
+const { s, i } = Astro.props;
+const others = services.filter((o) => o.slug !== s.slug);
+---
+<Base title={s.title} description={s.short}>
+  <PageHero kicker="Services" title={s.title} lead={s.intro} seed={31 + i * 7}>
+    <div class="cta"><a class="btn solid mag" href="/contact">Get a quote <span aria-hidden="true">→</span></a><a class="btn mag" href="#included">What's included</a></div>
+  </PageHero>
+
+  <section class="band" id="included">
+    <div class="wrap">
+      <SectionHead kicker="What's included" title="Everything for the climb" lead={s.short} />
+      <div class="grid3">{s.deliverables.map((d, k) => <div class={`tile rv d${k % 3}`}><div class="tri"></div><h3>{d[0]}</h3><p>{d[1]}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <SectionHead kicker="The route" title={`How ${s.title.toLowerCase()} works`} />
+      <Ascent steps={s.steps} />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split2">
+      <div><p class="kicker rv">Platforms and tools</p><h2 class="rv d1">Our kit</h2></div>
+      <div class="chips rv d2">{s.stack.map((t) => <span>{t}</span>)}</div>
+    </div>
+  </section>
+
+  <FAQ items={s.faqs} title="Common questions" />
+
+  <section class="band">
+    <div class="wrap">
+      <SectionHead kicker="Keep exploring" title="Other services" />
+      <div class="grid2">{others.map((o, k) => (
+        <a class={`tile rv d${k + 1}`} href={`/services/${o.slug}`}><div class="ico"><Icon name={o.icon} /></div><h3>{o.title}</h3><p>{o.short}</p></a>
+      ))}</div>
+    </div>
+  </section>
+
+  <Deck />
+</Base>
