@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Ascent from '../components/Ascent.astro';
+import FAQ from '../components/FAQ.astro';
+import Deck from '../components/Deck.astro';
+import { values, faqs } from '../data/site';
+---
+<Base title="About" description="About Zenvo Studio — a digital studio for social media, websites and apps.">
+  <PageHero kicker="About the studio" title="Built for the climb" lead="Zenvo Studio brings social media, web design and app development together, so ambitious brands can grow with one team instead of three." seed={61} />
+
+  <section class="band">
+    <div class="wrap split2">
+      <div><p class="kicker rv">Our story</p><h2 class="rv d1">Why we exist</h2></div>
+      <div class="prose rv d2">
+        <p>Most growing brands juggle a social agency, a web developer and an app team — and end up with three different voices.</p>
+        <p>We started Zenvo to fix that. One studio that plans your content, designs your website and builds your app, all from the same strategy and the same brand.</p>
+        <p>We also build and run our own products, CodeUnpack and FinCalcPrime, which keeps us close to what it takes to launch and grow something real.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <SectionHead kicker="What we value" title="How we work together" />
+      <div class="grid2">{values.map((v, i) => <div class={`tile rv d${i % 3}`}><div class="tri"></div><h3>{v[0]}</h3><p>{v[1]}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <SectionHead kicker="Our process" title="The ascent" lead="Every project follows the same clear route from base camp to summit." />
+      <Ascent />
+    </div>
+  </section>
+
+  <FAQ items={faqs} />
+  <Deck />
+</Base>

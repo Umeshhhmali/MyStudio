@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import Deck from '../components/Deck.astro';
+const tags = ['All', 'Social', 'Web', 'App'];
+---
+<Base title="Work" description="Selected social media, website and app projects from Zenvo Studio.">
+  <PageHero kicker="Selected work" title="Constellations" lead="A look at the kinds of campaigns, websites and apps we design and build. Filter by discipline to explore." seed={41} />
+  <section class="band">
+    <div class="wrap">
+      <div class="filters rv" role="group" aria-label="Filter projects">
+        {tags.map((t, i) => <button type="button" data-filter={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}
+      </div>
+      <WorkGrid detailed />
+    </div>
+  </section>
+  <Deck title="Want your brand in the sky?" />
+</Base>

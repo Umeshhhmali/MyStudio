@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Range from '../components/Range.astro';
+import { pageLayers } from '../lib/ridge';
+---
+<Base title="Page not found">
+  <section class="lost">
+    <div style="position:relative;z-index:2">
+      <p class="tag" style="opacity:1;animation:none">Off the trail</p>
+      <h1>404</h1>
+      <p class="lead" style="margin:16px auto 28px;text-align:center">This path doesn't lead anywhere. Let's get you back to base camp.</p>
+      <a class="btn solid mag" href="/">Back to home <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="range" aria-hidden="true"><Range layers={pageLayers(91)} id="lost" haze={2} /></div>
+  </section>
+</Base>

@@ -1,0 +1,14 @@
+---
+import { nav } from '../data/site';
+import Logo from './Logo.astro';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const active = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+---
+<nav id="nav">
+  <Logo />
+  <div class="links" id="links">
+    {nav.map((n) => <a href={n.href} aria-current={active(n.href) ? 'page' : undefined}>{n.label}</a>)}
+  </div>
+  <button class="btn menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <a class="btn solid mag navcta" href="/contact">Start a project</a>
+</nav>

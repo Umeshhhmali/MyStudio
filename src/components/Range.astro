@@ -1,0 +1,25 @@
+---
+import { ridge, toPath, type Layer } from '../lib/ridge';
+interface Props { layers: Layer[]; id: string; haze?: number }
+const { layers, id, haze = 3 } = Astro.props;
+const H = 760;
+const paths = layers.map((l) => {
+  const ys = ridge(129, l.base, l.amp, l.rough, l.seed, l.peaks);
+  return { fill: toPath(ys, 1440, H), line: toPath(ys, 1440, H, false), ...l };
+});
+---
+<svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMax slice" data-range>
+  <defs>
+    {paths.map((l, i) => (
+      <linearGradient id={`${id}g${i}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color={l.col} /><stop offset="1" stop-color={l.bot} /></linearGradient>
+    ))}
+    <linearGradient id={`${id}haze`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8a2c6" stop-opacity="0" /><stop offset="1" stop-color="#b8a2c6" stop-opacity=".10" /></linearGradient>
+  </defs>
+  {paths.map((l, i) => (
+    <g data-k={l.k}>
+      <path d={l.fill} fill={`url(#${id}g${i})`} />
+      <path d={l.line} fill="none" stroke="#b8a2c6" stroke-opacity={l.rim} stroke-width="1.2" />
+      {i < haze && <rect x="0" y={l.base - 60} width="1440" height={H - l.base + 60} fill={`url(#${id}haze)`} />}
+    </g>
+  ))}
+</svg>

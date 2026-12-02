@@ -1,0 +1,10 @@
+---
+interface Props { items: [string, string][]; title?: string; lead?: string }
+const { items, title = 'Before we set out', lead = "Can't find your answer? Send us a note and we'll reply within one working day." } = Astro.props;
+---
+<section class="band">
+  <div class="wrap why">
+    <div><p class="kicker rv">Questions</p><h2 class="rv d1">{title}</h2><p class="lead rv d2" style="margin-top:20px">{lead}</p></div>
+    <div class="faq">{items.map((f, i) => <details class={`rv d${i % 3}`} open={i === 0}><summary>{f[0]}</summary><p>{f[1]}</p></details>)}</div>
+  </div>
+</section>

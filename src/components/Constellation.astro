@@ -1,0 +1,18 @@
+---
+import { rng, ridge, toPath } from '../lib/ridge';
+interface Props { seed: number }
+const { seed } = Astro.props;
+const r = rng(seed * 97);
+const stars = Array.from({ length: 70 }, () => ({ x: r() * 600, y: r() * 220, s: r() * 1.4 + .3, o: .3 + r() * .6, d: r() * 3 }));
+const pts = Array.from({ length: 6 }, (_, i) => [90 + i * 80 + (r() - .5) * 50, 50 + r() * 130]);
+const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(0) + ' ' + p[1].toFixed(0)).join(' ');
+const rid = ridge(33, 250, 40, .6, seed * 5, [[.3 + r() * .4, 70, .1]]);
+---
+<svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><radialGradient id={`h${seed}`} cx={`${30 + (seed % 5) * 12}%`} cy="85%" r="70%"><stop offset="0" stop-color="#b8a2c6" stop-opacity=".4" /><stop offset="1" stop-color="#b8a2c6" stop-opacity="0" /></radialGradient></defs>
+  <rect width="600" height="300" fill="#151924" /><rect width="600" height="300" fill={`url(#h${seed})`} />
+  {stars.map((s) => <circle class="star" style={`animation-delay:-${s.d.toFixed(2)}s`} cx={s.x.toFixed(0)} cy={s.y.toFixed(0)} r={s.s.toFixed(2)} fill="#ece8f3" opacity={s.o.toFixed(2)} />)}
+  <path class="cl" pathLength="1" d={line} fill="none" stroke="#b8a2c6" stroke-width="1.4" stroke-opacity=".8" />
+  {pts.map((p) => <><circle cx={p[0].toFixed(0)} cy={p[1].toFixed(0)} r="4" fill="#ece8f3" /><circle cx={p[0].toFixed(0)} cy={p[1].toFixed(0)} r="10" fill="#b8a2c6" opacity=".25" /></>)}
+  <path d={toPath(rid, 600, 300)} fill="#1e2332" /><path d={toPath(rid, 600, 300, false)} fill="none" stroke="#b8a2c6" stroke-opacity=".35" />
+</svg>

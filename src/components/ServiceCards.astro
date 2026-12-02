@@ -1,0 +1,26 @@
+---
+import { services } from '../data/site';
+import { rng } from '../lib/ridge';
+import Icon from './Icon.astro';
+const topo = (seed: number) => {
+  const r = rng(seed); const out: { d: string; o: number }[] = [];
+  for (let k = 1; k <= 7; k++) {
+    const R = k * 20; let p = '';
+    for (let a = 0; a <= 24; a++) { const t = (a / 24) * Math.PI * 2, rr = R * (1 + (r() - .5) * .18); p += (a ? 'L' : 'M') + (150 + Math.cos(t) * rr).toFixed(1) + ' ' + (150 + Math.sin(t) * rr).toFixed(1); }
+    out.push({ d: p + 'Z', o: .5 - k * .05 });
+  }
+  return out;
+};
+---
+<div class="svc">
+  {services.map((s, i) => (
+    <a class={`card rv d${i + 1}`} href={`/services/${s.slug}`}>
+      <svg class="topo" viewBox="0 0 300 300" aria-hidden="true">{topo(i * 11 + 3).map((t) => <path d={t.d} fill="none" stroke="#b8a2c6" stroke-opacity={t.o} />)}</svg>
+      <div class="ico"><Icon name={s.icon} /></div>
+      <h3>{s.title}</h3>
+      <p>{s.short}</p>
+      <ul>{s.bullets.map((b) => <li>{b}</li>)}</ul>
+      <span class="more">Explore {s.title.toLowerCase()} <span aria-hidden="true">→</span></span>
+    </a>
+  ))}
+</div>

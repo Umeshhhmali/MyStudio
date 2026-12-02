@@ -1,0 +1,16 @@
+---
+import Range from './Range.astro';
+import { pageLayers } from '../lib/ridge';
+interface Props { kicker: string; title: string; lead: string; seed?: number }
+const { kicker, title, lead, seed = 11 } = Astro.props;
+---
+<header class="phero">
+  <div class="milky" aria-hidden="true"></div>
+  <div class="htext wrap" data-fade>
+    <p class="tag">{kicker}</p>
+    <h1><span>{title}</span></h1>
+    <p class="lead">{lead}</p>
+    <slot />
+  </div>
+  <div class="range" aria-hidden="true"><Range layers={pageLayers(seed)} id={`p${seed}`} haze={2} /></div>
+</header>

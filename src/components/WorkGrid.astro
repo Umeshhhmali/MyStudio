@@ -1,0 +1,19 @@
+---
+import { work } from '../data/site';
+import Constellation from './Constellation.astro';
+interface Props { limit?: number; detailed?: boolean }
+const { limit, detailed = false } = Astro.props;
+const items = limit ? work.slice(0, limit) : work;
+---
+<div class:list={['work', { full: detailed }]}>
+  {items.map((w, i) => (
+    <article class={`proj rv d${i % 3}`} data-tag={w.tag}>
+      <div class="art"><Constellation seed={w.seed} /></div>
+      <div class="meta">
+        <div><h3>{w.title}</h3><small>{w.kind}</small>{detailed && <p class="sum">{w.summary}</p>}</div>
+        <span class="pill">{w.tag}</span>
+      </div>
+    </article>
+  ))}
+</div>
+<p class="note">Project tiles are placeholder concepts — swap in your own case studies.</p>

@@ -1,0 +1,19 @@
+---
+import { nav, services, products, site } from '../data/site';
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="big" aria-hidden="true"><span>ZENVO</span><span class="refl">ZENVO</span></div>
+  <div class="lake"></div>
+  <div class="wrap fcols">
+    <div class="fabout">
+      <Logo label="Zenvo Studio" />
+      <p>A digital studio for social media marketing, website development and app development.</p>
+    </div>
+    <div><h4>Services</h4>{services.map((s) => <a href={`/services/${s.slug}`}>{s.title}</a>)}</div>
+    <div><h4>Studio</h4>{nav.filter((n) => n.href !== '/').map((n) => <a href={n.href}>{n.label}</a>)}</div>
+    <div><h4>Products</h4>{products.map((p) => <a href={p.url} target="_blank" rel="noopener">{p.name} ↗</a>)}<h4 style="margin-top:18px">Contact</h4><span>{site.email}</span><span>{site.instagram}</span></div>
+  </div>
+  <div class="wrap fbase"><span>© {year} Zenvo Studio</span><span>{site.tagline}</span></div>
+</footer>
