@@ -1,19 +1,56 @@
 ---
 import { products } from '../data/site';
+// Four tubes of coloured layers; one layer lifts and pours into the next tube on a loop.
+const tubes = [
+  ['#b8a2c6', '#67698c', '#ece8f3', '#b8a2c6'],
+  ['#4a5175', '#ece8f3', '#67698c'],
+  ['#67698c', '#4a5175', '#b8a2c6', '#4a5175'],
+  ['#ece8f3', '#b8a2c6', '#4a5175', '#67698c'],
+];
+const TW = 40, TH = 132, LH = 28, gap = 34, x0 = 30, y0 = 30;
 ---
 <div class="prods">
   {products.map((p, i) => (
-    <article class={`prod rv d${i + 1}`} id={p.name.toLowerCase()}>
+    <article class={`prod rv d${i % 3 + 1}`} id={p.slug}>
       <div class="pv" aria-hidden="true">
-        {p.visual === 'code'
-          ? <div class="code"><span class="c">// paste, decode, format</span><br />{'{'}<br />&nbsp;&nbsp;<span class="k">"tool"</span>: <span class="v">"JWT decoder"</span>,<br />&nbsp;&nbsp;<span class="k">"runs"</span>: <span class="v">"in your browser"</span>,<br />&nbsp;&nbsp;<span class="k">"account"</span>: <span class="v">null</span><br />{'}'}<span class="caret"></span></div>
-          : <div class="calc"><small>SIP calculator · monthly investment</small><b>₹10,000</b><div class="slider"><i></i></div><small>Invested vs returns</small><div class="split"><i style="width:55%"></i><i style="width:45%"></i></div></div>}
+        {p.visual === 'code' && <div class="code"><span class="c">// paste, decode, format</span><br />{'{'}<br />&nbsp;&nbsp;<span class="k">"tool"</span>: <span class="v">"JWT decoder"</span>,<br />&nbsp;&nbsp;<span class="k">"runs"</span>: <span class="v">"in your browser"</span>,<br />&nbsp;&nbsp;<span class="k">"account"</span>: <span class="v">null</span><br />{'}'}<span class="caret"></span></div>}
+        {p.visual === 'calc' && <div class="calc"><small>SIP calculator · monthly investment</small><b>₹10,000</b><div class="slider"><i></i></div><small>Invested vs returns</small><div class="split"><i style="width:55%"></i><i style="width:45%"></i></div></div>}
+        {p.visual === 'image' && p.image && (
+          <div class="pimg" style={`--bg:url(${p.image})`}><img src={p.image} alt="" width="720" height="720" loading="lazy" decoding="async" /></div>
+        )}
+        {p.visual === 'tubes' && (
+          <svg class="tubes" viewBox="0 0 330 200">
+            <defs>
+              {tubes.map((_, t) => <clipPath id={`tc${t}`}><rect x={x0 + t * (TW + gap)} y={y0} width={TW} height={TH} rx={TW / 2} /></clipPath>)}
+              <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18" /><stop offset=".3" stop-color="#fff" stop-opacity=".02" /><stop offset="1" stop-color="#fff" stop-opacity=".08" /></linearGradient>
+            </defs>
+            {tubes.map((layers, t) => {
+              const x = x0 + t * (TW + gap);
+              return (
+                <g>
+                  <g clip-path={`url(#tc${t})`}>
+                    {layers.map((c, k) => <rect x={x} y={y0 + TH - (k + 1) * LH} width={TW} height={LH + 1} fill={c} />)}
+                    {t === 1 && <rect class="fillin" x={x} y={y0 + TH - 4 * LH} width={TW} height={LH + 1} fill="#b8a2c6" />}
+                  </g>
+                  <rect x={x} y={y0 - 8} width={TW} height={TH + 8} rx={TW / 2} fill="url(#glass)" stroke="#d9cfe6" stroke-opacity=".55" stroke-width="1.5" />
+                  <rect x={x - 4} y={y0 - 10} width={TW + 8} height="6" rx="3" fill="#d9cfe6" opacity=".5" />
+                </g>
+              );
+            })}
+            <path class="stream" d={`M${x0 + TW / 2 + 10} ${y0 - 14} Q${x0 + TW + gap / 2} ${y0 - 40} ${x0 + TW + gap + TW / 2} ${y0 + 6}`} fill="none" stroke="#b8a2c6" stroke-width="5" stroke-linecap="round" pathLength="1" />
+          </svg>
+        )}
       </div>
       <div class="pb">
         <div class="top"><h3>{p.name}</h3><span class="free">{p.badge}</span></div>
         <p>{p.text}</p>
         <ul class="feat">{p.feats.map((f) => <li>{f}</li>)}</ul>
-        <a class="btn solid mag" href={p.url} target="_blank" rel="noopener">Visit {p.domain} <span aria-hidden="true">↗</span></a>
+        <div class="pactions">
+          {p.url
+            ? <a class="btn solid mag" href={p.url} target="_blank" rel="noopener">Visit {p.domain} <span aria-hidden="true">↗</span></a>
+            : <span class="btn soon" aria-disabled="true">Coming soon to {p.domain}</span>}
+          {p.legal && <span class="plinks"><a href={p.legal.terms}>Terms of use</a> · <a href={p.legal.privacy}>Privacy policy</a></span>}
+        </div>
       </div>
     </article>
   ))}

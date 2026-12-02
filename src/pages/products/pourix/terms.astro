@@ -1,0 +1,121 @@
+---
+import LegalPage from '../../../components/LegalPage.astro';
+import { legalContact as c } from '../../../data/site';
+const sections: [string, string][] = [
+  ['accept', 'Acceptance of these terms'],
+  ['game', 'The game'],
+  ['licence', 'Licence to use'],
+  ['age', 'Age and parental consent'],
+  ['conduct', 'Acceptable use'],
+  ['ads', 'Ads and third-party services'],
+  ['ip', 'Intellectual property'],
+  ['progress', 'Updates, availability and progress'],
+  ['privacy', 'Privacy'],
+  ['disclaimer', 'Disclaimer of warranties'],
+  ['liability', 'Limitation of liability'],
+  ['termination', 'Termination'],
+  ['google', 'Google Play'],
+  ['law', 'Governing law'],
+  ['changes', 'Changes to these terms'],
+  ['contact', 'Contact us'],
+];
+---
+<LegalPage
+  title="Terms of use"
+  product="Pourix"
+  icon="/images/pourix-icon.webp"
+  kicker="Pourix: Water Sort Puzzle"
+  lead="The rules for downloading and playing Pourix: Water Sort Puzzle. Please read them before you play."
+  sections={sections}
+  other={{ href: '/products/pourix/privacy', label: 'Read the privacy policy' }}
+  seed={87}
+>
+  <section id="accept">
+    <h2>1. Acceptance of these terms</h2>
+    <p>These terms of use ("Terms") are an agreement between you and {c.owner} ("we", "us" or "our") about your use of Pourix: Water Sort Puzzle ("Pourix", "the app" or "the game"). By downloading, installing or playing Pourix, you agree to these Terms and to our <a href="/products/pourix/privacy">privacy policy</a>. If you do not agree, do not download or use the app.</p>
+  </section>
+
+  <section id="game">
+    <h2>2. The game</h2>
+    <p>Pourix is a casual colour-sorting puzzle game for Android. It is free to download and play and is supported by advertising. Features, levels and content may change over time.</p>
+  </section>
+
+  <section id="licence">
+    <h2>3. Licence to use</h2>
+    <p>Subject to these Terms, we give you a personal, limited, non-exclusive, non-transferable, revocable licence to download and use Pourix on Android devices you own or control, for your own non-commercial entertainment. All rights not expressly granted to you are reserved by us.</p>
+  </section>
+
+  <section id="age">
+    <h2>4. Age and parental consent</h2>
+    <p>Pourix is a general-audience game and is not directed at children under 13. If you are under the age of majority where you live, you may use the app only with the involvement and consent of a parent or legal guardian, who agrees to these Terms on your behalf.</p>
+  </section>
+
+  <section id="conduct">
+    <h2>5. Acceptable use</h2>
+    <p>You agree not to:</p>
+    <ul>
+      <li>copy, modify, translate, decompile, disassemble or reverse engineer the app, except where the law expressly allows it;</li>
+      <li>use cheats, bots, hacks, modified versions or other unauthorised software that changes how the game or its ads work;</li>
+      <li>generate fake ad impressions or clicks, or otherwise interfere with the app's advertising;</li>
+      <li>remove, hide or alter any copyright, trademark or other notices;</li>
+      <li>rent, sell, sublicense, distribute or publish the app or its content;</li>
+      <li>use the app in any way that is unlawful or that could damage, disable or overload it or our services.</li>
+    </ul>
+  </section>
+
+  <section id="ads">
+    <h2>6. Ads and third-party services</h2>
+    <p>Pourix displays ads provided by third-party advertising networks and uses third-party services for analytics and crash reporting, as described in our <a href="/products/pourix/privacy">privacy policy</a>. Ads may link to third-party websites or apps. We do not control and are not responsible for third-party content, products, services or privacy practices, and your dealings with advertisers are solely between you and them.</p>
+  </section>
+
+  <section id="ip">
+    <h2>7. Intellectual property</h2>
+    <p>The app and all of its content — including its name, logo, graphics, levels, sounds, code and design — are owned by {c.owner} or its licensors and are protected by copyright, trademark and other laws. Nothing in these Terms transfers ownership of any of it to you.</p>
+  </section>
+
+  <section id="progress">
+    <h2>8. Updates, availability and progress</h2>
+    <p>We may update, change, suspend or discontinue the app or any part of it at any time, with or without notice. Some updates may be required to keep playing. Your game progress is stored on your device; we are not responsible for progress lost if you uninstall the app, clear its data, change devices or if your device fails.</p>
+  </section>
+
+  <section id="privacy">
+    <h2>9. Privacy</h2>
+    <p>Our <a href="/products/pourix/privacy">privacy policy</a> explains what information is collected when you use Pourix and how it is used. It forms part of these Terms.</p>
+  </section>
+
+  <section id="disclaimer">
+    <h2>10. Disclaimer of warranties</h2>
+    <p>Pourix is provided "as is" and "as available". To the fullest extent permitted by law, we make no warranties of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose and non-infringement. We do not guarantee that the app will be uninterrupted, error-free, secure or compatible with every device.</p>
+  </section>
+
+  <section id="liability">
+    <h2>11. Limitation of liability</h2>
+    <p>To the fullest extent permitted by law, {c.owner} will not be liable for any indirect, incidental, special, consequential or punitive damages, or for any loss of data, game progress, profits or goodwill, arising from or related to your use of, or inability to use, the app. Because Pourix is provided free of charge, our total liability to you for any claim relating to the app will not exceed INR 1,000. Nothing in these Terms limits liability that cannot be limited under applicable law.</p>
+  </section>
+
+  <section id="termination">
+    <h2>12. Termination</h2>
+    <p>You may stop using Pourix at any time by uninstalling it. We may suspend or end your right to use the app if you breach these Terms. When your right to use the app ends, the licence in section 3 ends and you must uninstall the app. Sections 7, 10, 11, 14 and any others that by their nature should survive will continue to apply.</p>
+  </section>
+
+  <section id="google">
+    <h2>13. Google Play</h2>
+    <p>If you downloaded Pourix from Google Play, your use of the app is also subject to the Google Play Terms of Service. These Terms are between you and {c.owner} only, not Google, and Google is not responsible for the app or its content.</p>
+  </section>
+
+  <section id="law">
+    <h2>14. Governing law</h2>
+    <p>These Terms are governed by the laws of {c.country}, without regard to its conflict-of-law rules. Any dispute arising from these Terms or the app will be subject to the exclusive jurisdiction of the courts of {c.country}, unless the law of the country where you live gives you the right to bring a claim in your local courts.</p>
+  </section>
+
+  <section id="changes">
+    <h2>15. Changes to these terms</h2>
+    <p>We may update these Terms from time to time. When we do, we will change the "Last updated" date at the top of this page. Continuing to use Pourix after an update means you accept the revised Terms.</p>
+  </section>
+
+  <section id="contact">
+    <h2>16. Contact us</h2>
+    <p>Questions about these Terms? Contact us at:</p>
+    <p class="contactbox"><b>{c.owner}</b><br />Email: <a href={`mailto:${c.email}`}>{c.email}</a><br />{c.country}</p>
+  </section>
+</LegalPage>
