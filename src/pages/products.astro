@@ -6,8 +6,8 @@ import ProductCards from '../components/ProductCards.astro';
 import Deck from '../components/Deck.astro';
 import { products } from '../data/site';
 ---
-<Base title="Products" description="CodeUnpack and FinCalcPrime — free web tools built and run by Zenvo Studio.">
-  <PageHero kicker="Our products" title="Tools we built" lead="Alongside client work, we design, build and run our own free web products. They're where we test ideas, sharpen our craft and give something useful back." seed={51} />
+<Base title="Products" description="CodeUnpack, FinCalcPrime and Pourix — free web tools and games built and run by Zenvo Studio.">
+  <PageHero kicker="Our products" title="Tools we built" lead="Alongside client work, we design, build and run our own free web tools and mobile games. They're where we test ideas, sharpen our craft and give something useful back." seed={51} />
   <section class="band">
     <div class="wrap">
       <ProductCards />
@@ -16,13 +16,14 @@ import { products } from '../data/site';
   <section class="band">
     <div class="wrap">
       <SectionHead kicker="At a glance" title="Who they're for" />
-      <div class="grid2">{products.map((p, i) => (
+      <div class="grid3">{products.map((p, i) => (
         <div class={`tile rv d${i + 1}`}>
           <div class="tri"></div><h3>{p.name}</h3>
           <div class="facts" style="margin-top:14px">
             <div><small>Built for</small>{p.audience}</div>
-            <div><small>Price</small>Free to use</div>
-            <div><small>Website</small><a href={p.url} target="_blank" rel="noopener">{p.domain} ↗</a></div>
+            <div><small>Price</small>{p.price}</div>
+            <div><small>Where</small>{p.url ? <a href={p.url} target="_blank" rel="noopener">{p.domain} ↗</a> : p.where}</div>
+            {p.legal && <div><small>Legal</small><a href={p.legal.terms}>Terms of use</a> · <a href={p.legal.privacy}>Privacy policy</a></div>}
           </div>
         </div>
       ))}</div>

@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
     </div>
     <div><h4>Services</h4>{services.map((s) => <a href={`/services/${s.slug}`}>{s.title}</a>)}</div>
     <div><h4>Studio</h4>{nav.filter((n) => n.href !== '/').map((n) => <a href={n.href}>{n.label}</a>)}</div>
-    <div><h4>Products</h4>{products.map((p) => <a href={p.url} target="_blank" rel="noopener">{p.name} ↗</a>)}<h4 style="margin-top:18px">Contact</h4><span>{site.email}</span><span>{site.instagram}</span></div>
+    <div><h4>Products</h4>{products.map((p) => p.url ? <a href={p.url} target="_blank" rel="noopener">{p.name} ↗</a> : <a href={`/products#${p.slug}`}>{p.name}</a>)}<a href="/products/pourix/privacy">Pourix privacy</a><a href="/products/pourix/terms">Pourix terms</a><h4 style="margin-top:18px">Contact</h4><span>{site.email}</span><span>{site.instagram}</span></div>
   </div>
   <div class="wrap fbase"><span>© {year} Zenvo Studio</span><span>{site.tagline}</span></div>
 </footer>

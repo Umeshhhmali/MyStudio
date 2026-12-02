@@ -92,20 +92,43 @@ export const work = [
   { title: 'Kite Learning', kind: 'Web app · Course platform', tag: 'App', seed: 6, summary: 'An online course platform concept with lessons, quizzes and progress tracking for students.' },
 ];
 
-export const products = [
+export type Product = {
+  name: string; slug: string; url: string | null; domain: string; badge: string; visual: 'code' | 'calc' | 'tubes';
+  text: string; feats: string[]; audience: string; price: string; where: string;
+  legal?: { terms: string; privacy: string };
+};
+
+export const products: Product[] = [
   {
-    name: 'CodeUnpack', url: 'https://codeunpack.com', domain: 'codeunpack.com', badge: 'Free · 91 tools', visual: 'code',
+    name: 'CodeUnpack', slug: 'codeunpack', url: 'https://codeunpack.com', domain: 'codeunpack.com', badge: 'Free · 91 tools', visual: 'code',
     text: 'A collection of 91 free developer tools that run in the browser, for debugging API responses, inspecting tokens, testing patterns and converting data. Your input is processed locally, and no account is needed.',
     feats: ['JSON, XML, YAML, SQL formatters', 'Base64, URL, JWT decoders', 'Validators and regex', 'UUIDs and hashes', 'Subnet and cron calculators'],
     audience: 'Developers who need to debug API responses, inspect tokens, test patterns or convert data formats.',
+    price: 'Free to use', where: 'Web',
   },
   {
-    name: 'FinCalcPrime', url: 'https://fincalcprime.com', domain: 'fincalcprime.com', badge: 'Free · 40+ calculators', visual: 'calc',
+    name: 'FinCalcPrime', slug: 'fincalcprime', url: 'https://fincalcprime.com', domain: 'fincalcprime.com', badge: 'Free · 40+ calculators', visual: 'calc',
     text: 'Free financial calculators made for India, covering investments, taxes, loans, retirement, trading and small business. Calculations run instantly in the browser, with no sign-up.',
     feats: ['SIP and CAGR', 'EMI and loans', 'Income tax, old vs new regime', 'PPF, FD, NPS', 'GST and HRA'],
     audience: 'Indian investors, taxpayers, borrowers, traders and small business owners who want quick financial estimates.',
+    price: 'Free to use', where: 'Web',
+  },
+  {
+    name: 'Pourix', slug: 'pourix', url: null, domain: 'Google Play', badge: 'Android · Coming soon', visual: 'tubes',
+    text: 'Pourix: Water Sort Puzzle is a relaxing colour-sorting game for Android. Pour coloured water between tubes until every tube holds a single colour.',
+    feats: ['Water sort puzzle', 'Tap to pour', 'Android', 'Free, ad-supported'],
+    audience: 'Anyone who enjoys calm, bite-sized logic puzzles on their phone.',
+    price: 'Free, supported by ads', where: 'Google Play (Android) — coming soon',
+    legal: { terms: '/products/pourix/terms', privacy: '/products/pourix/privacy' },
   },
 ];
+
+export const legalContact = {
+  owner: 'Zenvo Studio',
+  email: 'umeshmali0928@gmail.com',
+  country: 'India',
+  effective: '2 December 2026',
+};
 
 export const faqs: [string, string][] = [
   ['How long does a project take?', 'Most marketing websites take three to six weeks. Apps usually run in phases, starting with an MVP in eight to twelve weeks. Social media retainers start with a 30-day plan.'],
