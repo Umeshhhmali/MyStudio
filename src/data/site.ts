@@ -93,7 +93,7 @@ export const work = [
 ];
 
 export type Product = {
-  name: string; slug: string; url: string | null; domain: string; badge: string; visual: 'code' | 'calc' | 'tubes';
+  name: string; slug: string; url: string | null; domain: string; badge: string; visual: 'code' | 'calc' | 'tubes' | 'image'; image?: string;
   text: string; feats: string[]; audience: string; price: string; where: string;
   legal?: { terms: string; privacy: string };
 };
@@ -114,7 +114,7 @@ export const products: Product[] = [
     price: 'Free to use', where: 'Web',
   },
   {
-    name: 'Pourix', slug: 'pourix', url: null, domain: 'Google Play', badge: 'Android · Coming soon', visual: 'tubes',
+    name: 'Pourix', slug: 'pourix', url: null, domain: 'Google Play', badge: 'Android · Coming soon', visual: 'image', image: '/images/pourix.webp',
     text: 'Pourix: Water Sort Puzzle is a relaxing colour-sorting game for Android. Pour coloured water between tubes until every tube holds a single colour.',
     feats: ['Water sort puzzle', 'Tap to pour', 'Android', 'Free, ad-supported'],
     audience: 'Anyone who enjoys calm, bite-sized logic puzzles on their phone.',

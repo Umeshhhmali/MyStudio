@@ -15,6 +15,9 @@ const TW = 40, TH = 132, LH = 28, gap = 34, x0 = 30, y0 = 30;
       <div class="pv" aria-hidden="true">
         {p.visual === 'code' && <div class="code"><span class="c">// paste, decode, format</span><br />{'{'}<br />&nbsp;&nbsp;<span class="k">"tool"</span>: <span class="v">"JWT decoder"</span>,<br />&nbsp;&nbsp;<span class="k">"runs"</span>: <span class="v">"in your browser"</span>,<br />&nbsp;&nbsp;<span class="k">"account"</span>: <span class="v">null</span><br />{'}'}<span class="caret"></span></div>}
         {p.visual === 'calc' && <div class="calc"><small>SIP calculator · monthly investment</small><b>₹10,000</b><div class="slider"><i></i></div><small>Invested vs returns</small><div class="split"><i style="width:55%"></i><i style="width:45%"></i></div></div>}
+        {p.visual === 'image' && p.image && (
+          <div class="pimg" style={`--bg:url(${p.image})`}><img src={p.image} alt="" width="720" height="720" loading="lazy" decoding="async" /></div>
+        )}
         {p.visual === 'tubes' && (
           <svg class="tubes" viewBox="0 0 330 200">
             <defs>

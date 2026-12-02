@@ -131,3 +131,14 @@ footer .wrap.fcols,footer .wrap.fbase{margin-left:auto;margin-right:auto}
 .contactbox{padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:rgba(30,35,50,.6)}
 @media(max-width:1100px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:960px){.prods{grid-template-columns:1fr}.legal{grid-template-columns:1fr}.toc{position:static}}
+
+/* product artwork */
+.pimg{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.pimg::before{content:"";position:absolute;inset:-20px;background:var(--bg) center/cover;filter:blur(24px) saturate(1.1);opacity:.55;transform:scale(1.1)}
+.pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(15,18,24,.55))}
+.pimg img{position:relative;z-index:1;width:212px;height:212px;max-width:80%;object-fit:cover;border-radius:22px;box-shadow:0 20px 40px -12px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.prod:hover .pimg img{transform:scale(1.05) rotate(-1.5deg)}
+.appid{display:flex;gap:14px;align-items:center;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.appid img{width:64px;height:64px;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.appid b{display:block;font-family:"Big Shoulders Display";font-size:24px;text-transform:uppercase;letter-spacing:.03em;line-height:1}
+.appid small{color:var(--mute);font-size:14px}

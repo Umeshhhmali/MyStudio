@@ -3,14 +3,15 @@
 import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
 import { legalContact } from '../data/site';
-interface Props { title: string; product: string; kicker: string; lead: string; sections: [string, string][]; other: { href: string; label: string }; seed?: number }
-const { title, product, kicker, lead, sections, other, seed = 81 } = Astro.props;
+interface Props { title: string; product: string; kicker: string; lead: string; sections: [string, string][]; other: { href: string; label: string }; seed?: number; icon?: string }
+const { title, product, kicker, lead, sections, other, seed = 81, icon } = Astro.props;
 ---
 <Base title={`${title} · ${product}`} description={lead}>
   <PageHero kicker={kicker} title={title} lead={lead} seed={seed} />
   <section class="band legal-band">
     <div class="wrap legal">
       <aside class="toc">
+        {icon && <div class="appid"><img src={icon} alt={`${product} logo`} width="64" height="64" /><div><b>{product}</b><small>Water Sort Puzzle · Android</small></div></div>}
         <p class="kicker">Contents</p>
         <ol>{sections.map((s) => <li><a href={`#${s[0]}`}>{s[1]}</a></li>)}</ol>
         <a class="btn" href={other.href}>{other.label} <span aria-hidden="true">→</span></a>
