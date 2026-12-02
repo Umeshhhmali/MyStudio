@@ -6,7 +6,7 @@ main{display:block}
 .card:hover .more{gap:14px}
 
 /* inner page header */
-.phero{position:relative;display:flex;align-items:flex-start;padding:clamp(140px,20vh,190px) max(5vw,16px) clamp(190px,22vw,300px);overflow:hidden;background:radial-gradient(70% 45% at 25% 80%,rgba(184,162,198,.32),transparent 70%),radial-gradient(60% 40% at 85% 75%,rgba(103,105,140,.3),transparent 70%)}
+.phero{position:relative;display:flex;align-items:flex-start;padding:clamp(140px,20vh,190px) max(5vw,16px) clamp(190px,22vw,300px);overflow:hidden;background:radial-gradient(70% 45% at 25% 80%,rgba(184,162,198,.45),transparent 70%),radial-gradient(60% 40% at 85% 75%,rgba(103,105,140,.4),transparent 70%)}
 .phero .htext{position:relative;z-index:2;width:100%}
 .phero .tag{opacity:1;animation:none;padding-left:0}
 .phero h1{font-size:clamp(48px,10vw,140px);overflow-wrap:break-word;font-weight:900;letter-spacing:.02em;line-height:.9;margin:14px 0 22px}
@@ -23,13 +23,13 @@ main{display:block}
 .tile{padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
 .tile:hover{border-color:rgba(184,162,198,.5);transform:translateY(-4px)}
 .tile h3{font-size:26px;margin-bottom:10px}
-.tile p{color:var(--mute);font-weight:300}
+.tile p{color:var(--mute);font-weight:400}
 .tile .tri{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:14px solid var(--li);margin-bottom:18px;filter:drop-shadow(0 0 8px rgba(184,162,198,.6))}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips span{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(30,35,50,.6);font-size:16px;transition:border-color .3s,color .3s}
 .chips span:hover{border-color:var(--li);color:var(--li)}
 .split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:start}
-.prose p{color:var(--mute);font-weight:300;margin-bottom:16px;max-width:62ch}
+.prose p{color:var(--mute);font-weight:400;margin-bottom:16px;max-width:62ch}
 .prose p:first-child{color:var(--ink);font-size:21px;font-weight:400}
 
 /* service rows on /services */
@@ -38,7 +38,7 @@ main{display:block}
 .srow:hover{padding-inline:16px}
 .srow .ico{margin:0}
 .srow h3{font-size:clamp(30px,4vw,48px)}
-.srow p{color:var(--mute);font-weight:300;margin-top:8px;max-width:60ch}
+.srow p{color:var(--mute);font-weight:400;margin-top:8px;max-width:60ch}
 .srow .btn{white-space:nowrap}
 
 /* work page filter */
@@ -47,7 +47,7 @@ main{display:block}
 .filters button[aria-pressed=true]{background:var(--li);color:var(--n0);border-color:var(--li)}
 .work.full .proj{grid-column:span 3}
 .proj.hidden{display:none}
-.sum{color:var(--mute);font-weight:300;font-size:15px;margin-top:10px;max-width:52ch}
+.sum{color:var(--mute);font-weight:400;font-size:15px;margin-top:10px;max-width:52ch}
 
 /* product page */
 .prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch;margin-bottom:20px}
@@ -88,3 +88,9 @@ footer .wrap.fcols,footer .wrap.fbase{margin-left:auto;margin-right:auto}
   .srow{grid-template-columns:1fr}.srow .btn{grid-column:auto}
   .phero .range{height:200px}.phero{padding-bottom:170px}
 }
+
+/* mountain detail animation */
+.fog{animation:fogdrift 50s ease-in-out infinite alternate}
+.shim{transform-box:fill-box;transform-origin:center;animation:shim 4s ease-in-out infinite}
+@keyframes fogdrift{to{transform:translateX(-520px)}}
+@keyframes shim{0%,100%{opacity:.08;transform:scaleX(.6)}50%{opacity:.45;transform:scaleX(1)}}
