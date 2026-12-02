@@ -37,20 +37,53 @@ export function toPath(ys: number[], W: number, H: number, closed = true) {
 export interface Layer { base: number; amp: number; rough: number; seed: number; col: string; bot: string; rim: number; k: number; peaks: Peak[] }
 
 export const heroLayers: Layer[] = [
-  { base: 430, amp: 110, rough: .55, seed: 7, col: '#67698c', bot: '#373e57', rim: .35, k: .38, peaks: [[.18, 60, .08]] },
-  { base: 470, amp: 130, rough: .56, seed: 21, col: '#4f5473', bot: '#1e2332', rim: .28, k: .28, peaks: [[.55, 70, .1]] },
-  { base: 520, amp: 140, rough: .58, seed: 5, col: '#373e57', bot: '#1e2332', rim: .32, k: .2, peaks: [[.72, 170, .06], [.78, 90, .05]] },
-  { base: 590, amp: 120, rough: .6, seed: 13, col: '#1e2332', bot: '#0f1218', rim: .22, k: .1, peaks: [[.3, 60, .12]] },
-  { base: 650, amp: 80, rough: .62, seed: 3, col: '#151924', bot: '#0f1218', rim: .14, k: 0, peaks: [] },
+  { base: 410, amp: 120, rough: .6, seed: 7, col: '#7a7da3', bot: '#3f4663', rim: .5, k: .38, peaks: [[.14, 70, .06], [.42, 40, .05]] },
+  { base: 455, amp: 140, rough: .62, seed: 21, col: '#565b7e', bot: '#262c40', rim: .42, k: .28, peaks: [[.55, 90, .07], [.9, 60, .05]] },
+  { base: 510, amp: 150, rough: .64, seed: 5, col: '#3c4360', bot: '#1e2332', rim: .48, k: .2, peaks: [[.72, 200, .05], [.79, 110, .04], [.66, 70, .03]] },
+  { base: 585, amp: 120, rough: .64, seed: 13, col: '#232839', bot: '#141822', rim: .3, k: .1, peaks: [[.28, 80, .08], [.08, 50, .05]] },
+  { base: 640, amp: 70, rough: .66, seed: 3, col: '#161a25', bot: '#0f1218', rim: .2, k: 0, peaks: [[.95, 60, .05]] },
 ];
 
 /** Shallower range for inner-page headers, varied by seed. */
 export const pageLayers = (seed: number): Layer[] => {
   const r = rng(seed);
   return [
-    { base: 520, amp: 120, rough: .55, seed: seed + 1, col: '#67698c', bot: '#373e57', rim: .3, k: .3, peaks: [[.2 + r() * .6, 90, .08]] },
-    { base: 575, amp: 120, rough: .57, seed: seed + 2, col: '#373e57', bot: '#1e2332', rim: .28, k: .18, peaks: [[.2 + r() * .6, 110, .07]] },
-    { base: 620, amp: 90, rough: .6, seed: seed + 3, col: '#1e2332', bot: '#0f1218', rim: .2, k: .08, peaks: [] },
-    { base: 655, amp: 50, rough: .62, seed: seed + 4, col: '#151924', bot: '#0f1218', rim: .12, k: 0, peaks: [] },
+    { base: 500, amp: 130, rough: .6, seed: seed + 1, col: '#7a7da3', bot: '#3f4663', rim: .45, k: .3, peaks: [[.15 + r() * .3, 80, .06]] },
+    { base: 560, amp: 130, rough: .62, seed: seed + 2, col: '#4a4f70', bot: '#1e2332', rim: .42, k: .18, peaks: [[.5 + r() * .35, 140, .05], [.3 + r() * .2, 60, .04]] },
+    { base: 615, amp: 100, rough: .64, seed: seed + 3, col: '#232839', bot: '#141822', rim: .3, k: .08, peaks: [[r(), 50, .06]] },
+    { base: 655, amp: 50, rough: .66, seed: seed + 4, col: '#161a25', bot: '#0f1218', rim: .18, k: 0, peaks: [] },
   ];
 };
+
+/**
+ * Rock detail for a ridge: lit faces (moonlight from the upper left), shadowed faces and gullies.
+ * Returns SVG path strings to lay over the ridge fill.
+ */
+export function crags(ys: number[], W: number, seed = 1, minProm = 22, depthK = 1.5) {
+  const n = ys.length, st = W / (n - 1), r = rng(seed);
+  const lit: string[] = [], shade: string[] = [], gul: string[] = [];
+  for (let j = 1; j < n - 1; j++) {
+    if (!(ys[j] < ys[j - 1] && ys[j] <= ys[j + 1])) continue;
+    let k = j; while (k > 0 && ys[k - 1] >= ys[k]) k--;
+    let m = j; while (m < n - 1 && ys[m + 1] >= ys[m]) m++;
+    const prom = Math.min(ys[k], ys[m]) - ys[j];
+    if (prom < minProm) continue;
+    const px = j * st, py = ys[j], depth = prom * depthK;
+    const bx = (px + (m - j) * st * .22).toFixed(1), by = (py + depth).toFixed(1);
+    let d = `M${(k * st).toFixed(1)} ${ys[k].toFixed(1)}`;
+    for (let i = k + 1; i <= j; i++) d += ` L${(i * st).toFixed(1)} ${ys[i].toFixed(1)}`;
+    lit.push(d + ` L${bx} ${by} Z`);
+    let s = `M${px.toFixed(1)} ${py.toFixed(1)}`;
+    for (let i = j + 1; i <= m; i++) s += ` L${(i * st).toFixed(1)} ${ys[i].toFixed(1)}`;
+    shade.push(s + ` L${bx} ${by} Z`);
+    const count = 2 + Math.floor(r() * 3);
+    for (let g = 0; g < count; g++) {
+      let x = px + (r() - .5) * (m - k) * st * .35, y = py + prom * (.12 + r() * .2);
+      let p = `M${x.toFixed(1)} ${y.toFixed(1)}`;
+      const segs = 3 + Math.floor(r() * 3), len = depth * (.35 + r() * .4);
+      for (let q = 0; q < segs; q++) { x += (r() - .5) * 12; y += len / segs; p += ` L${x.toFixed(1)} ${y.toFixed(1)}`; }
+      gul.push(p);
+    }
+  }
+  return { lit: lit.join(' '), shade: shade.join(' '), gul: gul.join(' ') };
+}
