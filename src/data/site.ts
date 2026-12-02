@@ -93,21 +93,21 @@ export const work = [
 ];
 
 export type Product = {
-  name: string; slug: string; url: string | null; domain: string; badge: string; visual: 'code' | 'calc' | 'tubes' | 'image'; image?: string;
+  name: string; slug: string; url: string | null; domain: string; badge: string; visual: 'code' | 'calc' | 'tubes' | 'image' | 'shot'; image?: string;
   text: string; feats: string[]; audience: string; price: string; where: string;
   legal?: { terms: string; privacy: string };
 };
 
 export const products: Product[] = [
   {
-    name: 'CodeUnpack', slug: 'codeunpack', url: 'https://codeunpack.com', domain: 'codeunpack.com', badge: 'Free · 91 tools', visual: 'code',
+    name: 'CodeUnpack', slug: 'codeunpack', url: 'https://codeunpack.com', domain: 'codeunpack.com', badge: 'Free · 91 tools', visual: 'shot', image: '/images/codeunpack.webp',
     text: 'A collection of 91 free developer tools that run in the browser, for debugging API responses, inspecting tokens, testing patterns and converting data. Your input is processed locally, and no account is needed.',
     feats: ['JSON, XML, YAML, SQL formatters', 'Base64, URL, JWT decoders', 'Validators and regex', 'UUIDs and hashes', 'Subnet and cron calculators'],
     audience: 'Developers who need to debug API responses, inspect tokens, test patterns or convert data formats.',
     price: 'Free to use', where: 'Web',
   },
   {
-    name: 'FinCalcPrime', slug: 'fincalcprime', url: 'https://fincalcprime.com', domain: 'fincalcprime.com', badge: 'Free · 40+ calculators', visual: 'calc',
+    name: 'FinCalcPrime', slug: 'fincalcprime', url: 'https://fincalcprime.com', domain: 'fincalcprime.com', badge: 'Free · 40+ calculators', visual: 'shot', image: '/images/fincalcprime.webp',
     text: 'Free financial calculators made for India, covering investments, taxes, loans, retirement, trading and small business. Calculations run instantly in the browser, with no sign-up.',
     feats: ['SIP and CAGR', 'EMI and loans', 'Income tax, old vs new regime', 'PPF, FD, NPS', 'GST and HRA'],
     audience: 'Indian investors, taxpayers, borrowers, traders and small business owners who want quick financial estimates.',

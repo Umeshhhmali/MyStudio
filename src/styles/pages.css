@@ -142,3 +142,11 @@ footer .wrap.fcols,footer .wrap.fbase{margin-left:auto;margin-right:auto}
 .appid img{width:64px;height:64px;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
 .appid b{display:block;font-family:"Big Shoulders Display";font-size:24px;text-transform:uppercase;letter-spacing:.03em;line-height:1}
 .appid small{color:var(--mute);font-size:14px}
+
+/* website screenshots in a browser frame */
+.shot{position:relative;z-index:1;width:90%;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -18px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.14);transform:perspective(900px) rotateX(6deg) translateY(6px);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.prod:hover .shot{transform:perspective(900px) rotateX(0) translateY(-4px) scale(1.03)}
+.sbar{display:flex;align-items:center;gap:5px;padding:7px 10px;background:#eceef3;border-bottom:1px solid #dcdfe6}
+.sbar i{width:8px;height:8px;border-radius:50%;background:#ff6b5f}.sbar i:nth-child(2){background:#ffbd2e}.sbar i:nth-child(3){background:#28c840}
+.sbar em{flex:1;margin-left:8px;padding:2px 10px;border-radius:999px;background:#fff;font:12px Jost,sans-serif;color:#5a5e72;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot img{display:block;width:100%;height:auto}
