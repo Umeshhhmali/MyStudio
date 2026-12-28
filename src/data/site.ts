@@ -1,7 +1,7 @@
 // All site copy lives here so pages stay small. Edit freely.
 export const site = {
   name: 'Zenvo Studio',
-  email: 'hello@zenvostudio.com',
+  email: 'umeshmali0928@gmail.com',
   instagram: '@zenvostudio',
   tagline: 'Social media · Websites · Apps',
   description: 'Zenvo Studio is a digital studio for social media marketing, website development and app development.',
